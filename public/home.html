@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+<style>
+body {
+  font-family: Arial;
+  background: #e6f2ff;
+  padding: 40px;
+}
+.box {
+  width: 350px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+button {
+  padding: 10px;
+  background: #d9534f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2 id="welcomeText">Welcome!</h2>
+  <p id="cookieText"></p>
+  <a href="/logout"><button>Logout</button></a>
+</div>
+
+<script>
+  fetch("/userdata")
+    .then((res) => res.json())
+    .then((data) => {
+      if (data.loggedIn) {
+        document.getElementById("welcomeText").innerText = 
+          "Welcome, " + data.username + "!";
+
+        document.getElementById("cookieText").innerText =
+          "Cookie stored: " + data.cookie;
+      }
+    });
+</script>
+
+</body>
+</html>
